@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+  <title>Tagy Remote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">T</div>
+      <div>
+        <h2>Tagy Remote</h2>
+        <small>Support Platform</small>
+      </div>
+    </div>
+
+    <div class="menu-label">WORKSPACE</div>
+
+    <button class="nav active" data-page="overview">
+      ◫ Overview
+    </button>
+
+    <button class="nav" data-page="devices">
+      ▣ Devices
+    </button>
+
+    <button class="nav" data-page="sessions">
+      ◉ Sessions
+    </button>
+
+    <button class="nav" data-page="history">
+      ▤ Activity History
+    </button>
+
+    <div class="menu-label">ACCOUNT</div>
+
+    <button class="nav" data-page="settings">
+      ⚙ Settings
+    </button>
+
+    <div class="sidebar-bottom">
+      <div class="user-avatar">A</div>
+      <div>
+        <b>Administrator</b>
+        <small>Admin Account</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">Overview</h2>
+        <small>Manage your support platform</small>
+      </div>
+
+      <button class="switch-btn" id="switchPanel">
+        Switch to User Panel
+      </button>
+    </header>
+
+    <!-- ADMIN PANEL -->
+
+    <section id="adminPanel">
+
+      <div class="welcome">
+        <div>
+          <h1>Welcome to Tagy Remote</h1>
+          <p>Manage authorized remote support sessions.</p>
+        </div>
+        <span class="online-dot">● System Demo</span>
+      </div>
+
+      <div class="stats">
+
+        <div class="stat-card">
+          <span>Registered Devices</span>
+          <h2 id="deviceCount">0</h2>
+          <small>Demo records</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Active Sessions</span>
+          <h2 id="sessionCount">0</h2>
+          <small>Currently active</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Pending Requests</span>
+          <h2 id="requestCount">0</h2>
+          <small>Awaiting approval</small>
+        </div>
+      </div>
+
+      <div class="content-card" id="overview">
+        <div class="section-heading">
+          <div>
+            <h3>Support Overview</h3>
+            <p>Manage your support workspace.</p>
+          </div>
+        </div>
+
+        <div class="empty">
+          <div class="empty-icon">▣</div>
+          <h3>No devices registered</h3>
+          <p>Registered devices will appear here after account setup.</p>
+        </div>
+      </div>
+
+      <div class="content-card" id="devices" hidden>
+        <h3>Registered Devices</h3>
+        <p class="muted">Device records will appear here.</p>
+        <div class="empty">
+          <div class="empty-icon">▣</div>
+          <p>No registered devices yet.</p>
+        </div>
+      </div>
+
+      <div class="content-card" id="sessions" hidden>
+        <h3>Support Sessions</h3>
+        <p class="muted">View approved support sessions.</p>
+        <div class="empty">
+          <div class="empty-icon">◉</div>
+          <p>No active sessions.</p>
+        </div>
+      </div>
+
+      <div class="content-card" id="history" hidden>
+        <h3>Activity History</h3>
+        <p class="muted">Session and account activity records.</p>
+        <div class="empty">
+          <div class="empty-icon">▤</div>
+          <p>No activity recorded.</p>
+        </div>
+      </div>
+
+      <div class="content-card" id="settings" hidden>
+        <h3>Admin Settings</h3>
+        <p class="muted">Platform configuration.</p>
+        <div class="setting-row">
+          <span>Platform</span>
+          <b>Tagy Remote</b>
+        </div>
+        <div class="setting-row">
+          <span>Environment</span>
+          <b>Frontend Demo</b>
+        </div>
+        <div class="setting-row">
+          <span>Backend</span>
+          <b>Not Connected</b>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- USER PANEL -->
+
+    <section id="userPanel" hidden>
+
+      <div class="welcome">
+        <div>
+          <h1>User Dashboard</h1>
+          <p>Manage your device and support permissions.</p>
+        </div>
+        <span class="online-dot">● Demo Mode</span>
+      </div>
+
+      <div class="content-card">
+        <h3>My Device</h3>
+        <div class="device-info">
+          <div class="device-icon">▣</div>
+          <div>
+            <b id="deviceName">Your Device</b>
+            <p class="muted">Not registered</p>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="registerDevice">
+          Register Demo Device
+        </button>
+      </div>
+
+      <div class="content-card">
+        <h3>Support Permission</h3>
+        <p class="muted">
+          You control whether a support session is allowed.
+        </p>
+
+        <div class="permission-box">
+          <div>
+            <b>Remote Support Permission</b>
+            <small id="permissionStatus">Not granted</small>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="permissionToggle">
+            <span></span>
+          </label>
+        </div>
+
+        <p class="notice">
+          This is a local demonstration only. It does not grant
+          real device access or start screen sharing.
+        </p>
+      </div>
+
+      <div class="content-card">
+        <h3>Session Status</h3>
+        <div class="session-status">
+          <span class="status-circle"></span>
+          <div>
+            <b id="userSessionStatus">No active session</b>
+            <p class="muted">No remote connection established.</p>
+          </div>
+        </div>
+
+        <button class="danger-btn" id="disconnectBtn">
+          Disconnect Session
+        </button>
+      </div>
+
+      <div class="content-card">
+        <h3>Privacy & Security</h3>
+        <div class="setting-row">
+          <span>Permission Control</span>
+          <b>Enabled</b>
+        </div>
+        <div class="setting-row">
+          <span>Session Visibility</span>
+          <b>Required</b>
+        </div>
+        <div class="setting-row">
+          <span>Disconnect Option</span>
+          <b>Available</b>
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      Tagy Remote © 2026 · Secure Support Platform
+    </footer>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
+file:///data/user/0/com.foxdebug.acodefree/files/public/app.html
